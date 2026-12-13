@@ -1,0 +1,30 @@
+package assertions;
+
+import org.assertj.core.api.AbstractAssert;
+import pages.LoginPage;
+
+import static com.codeborne.selenide.Condition.*;
+
+public final class LoginPageAssert extends AbstractAssert<LoginPageAssert, LoginPage> {
+    public LoginPageAssert(LoginPage page) {
+        super(page, LoginPageAssert.class);
+    }
+
+    public LoginPageAssert shouldShowLoginForm() {
+        actual.getUsernameInput().shouldBe(visible, enabled);
+        actual.getPasswordInput().shouldBe(visible, enabled);
+        actual.getLoginButton().shouldBe(visible, enabled);
+        return this;
+    }
+
+    public LoginPageAssert shouldShowEnteredCredentials(String username, String password) {
+        actual.getUsernameInput().shouldHave(exactValue(username));
+        actual.getPasswordInput().shouldHave(exactValue(password));
+        return this;
+    }
+
+    public LoginPageAssert shouldShowLoginError() {
+        actual.getLoginError().shouldBe(visible);
+        return this;
+    }
+}
