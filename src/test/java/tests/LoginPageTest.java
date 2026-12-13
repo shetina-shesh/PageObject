@@ -9,8 +9,10 @@ public class LoginPageTest extends LoginPageBaseTest {
         String username = "test-user";
         String password = "test-password";
 
-        loginPage.check().shouldShowLoginForm();
-        loginPage.enterUsername(username)
+        loginPage.check()
+                .shouldShowLoginForm()
+                .page()
+                .enterUsername(username)
                 .enterPassword(password)
                 .check()
                 .shouldShowEnteredCredentials(username, password);

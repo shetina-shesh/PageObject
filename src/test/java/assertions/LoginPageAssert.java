@@ -10,6 +10,10 @@ public final class LoginPageAssert extends AbstractAssert<LoginPageAssert, Login
         super(page, LoginPageAssert.class);
     }
 
+    public LoginPage page() {
+        return actual;
+    }
+
     public LoginPageAssert shouldShowLoginForm() {
         actual.getUsernameInput().shouldBe(visible, enabled);
         actual.getPasswordInput().shouldBe(visible, enabled);

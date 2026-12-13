@@ -29,6 +29,12 @@ public class MainPage {
 
     private final SelenideElement cartModal =
             $x("//*[@id='cartModal']").as("Окно корзины");
+    private final SelenideElement orderButton =
+            $x("//*[@id='makeOrder']").as("Кнопка «Оформить заказ»");
+    private final SelenideElement cartTotal =
+            $x("//*[@id='total-price']").as("Общая стоимость корзины");
+    private final ElementsCollection notifications =
+            $$x("//*[@id='toast-container']/*").as("Уведомления витрины");
 
 
     public MainPage openPage() {
@@ -49,6 +55,19 @@ public class MainPage {
     public MainPage openCart() {
         cartButton.hover().click();
         return this;
+    }
+
+    public MainPage placeOrder() {
+        orderButton.hover().click();
+        return this;
+    }
+
+    public SelenideElement getCartTotal() {
+        return cartTotal;
+    }
+
+    public ElementsCollection getNotifications() {
+        return notifications;
     }
 
     public SelenideElement cartItemQuantity(String name) {
@@ -80,9 +99,6 @@ public class MainPage {
         for (int i = currentQuantity; i < quantity; i++) {
             increaseQuantity(name);
         }
-        for (int i = currentQuantity; i > quantity; i--) {
-            decreaseQuantity(name);
-        }
         input.shouldHave(exactValue(Integer.toString(quantity)));
 
         SelenideElement card = productCard(name).shouldBe(visible);
@@ -95,6 +111,18 @@ public class MainPage {
     public SelenideElement productCard(String name) {
         return productCards.findBy(attribute("data-name", name))
                 .as("Карточка товара «" + name + "»");
+    }
+
+    private SelenideElement productCard(int productId) {
+        return $x("//*[@id='card-" + productId + "']").as("Карточка товара #" + productId);
+    }
+
+    public SelenideElement productTitle(int productId) {
+        return productCard(productId).$x(".//h4").as("Название товара");
+    }
+
+    public SelenideElement productPrice(int productId) {
+        return productCard(productId).$x("./div[contains(normalize-space(.), ' ₽')]").as("Цена товара");
     }
 
     public SelenideElement addToCartButton(String name) {

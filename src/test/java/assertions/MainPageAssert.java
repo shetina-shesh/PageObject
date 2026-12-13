@@ -3,12 +3,18 @@ package assertions;
 import org.assertj.core.api.AbstractAssert;
 import pages.MainPage;
 
+import java.math.BigDecimal;
+
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
 
 public final class MainPageAssert extends AbstractAssert<MainPageAssert, MainPage> {
     public MainPageAssert(MainPage page) {
         super(page, MainPageAssert.class);
+    }
+
+    public MainPage page() {
+        return actual;
     }
 
     public MainPageAssert shouldShowAdministrationButton() {
@@ -43,6 +49,31 @@ public final class MainPageAssert extends AbstractAssert<MainPageAssert, MainPag
     public MainPageAssert shouldShowProductInCart(String name, int quantity) {
         actual.getCartModal().shouldBe(visible);
         actual.cartItemQuantity(name).shouldBe(visible).shouldHave(exactText(Integer.toString(quantity)));
+        return this;
+    }
+
+    public MainPageAssert shouldShowCartTotal(BigDecimal amount) {
+        actual.getCartTotal().shouldBe(visible)
+                .shouldHave(match("сумма равна " + amount.toPlainString(), element -> {
+                    try {
+                        BigDecimal displayedAmount = new BigDecimal(element.getText().replace(',', '.'));
+                        return displayedAmount.compareTo(amount) == 0;
+                    } catch (NumberFormatException ignored) {
+                        return false;
+                    }
+                }));
+        return this;
+    }
+
+    public MainPageAssert shouldShowOrderAccepted() {
+        actual.getNotifications().findBy(exactText("Заказ принят в обработку!")).shouldBe(visible);
+        return this;
+    }
+
+    public MainPageAssert shouldShowProductDetails(int productId, String expectedName, BigDecimal expectedPrice) {
+        actual.productTitle(productId).shouldBe(visible).shouldHave(exactText(expectedName));
+        actual.productPrice(productId).shouldBe(visible)
+                .shouldHave(exactText(expectedPrice.stripTrailingZeros().toPlainString() + " ₽"));
         return this;
     }
 }

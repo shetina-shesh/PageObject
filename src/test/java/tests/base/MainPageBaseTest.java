@@ -16,12 +16,14 @@ public abstract class MainPageBaseTest extends BaseTest {
     protected String productName;
 
     @BeforeEach
-    void prepareStorefront() {
+    void setup() {
         AdminPage adminPage = new LoginPage().openPage().loginAsAdmin().shouldBeOpen();
         productName = ensureProductExists(adminPage);
 
-        mainPage = new MainPage().openPage();
-        mainPage.check().shouldShowProduct(productName);
+        mainPage = new MainPage().openPage()
+                .check()
+                .shouldShowProduct(productName)
+                .page();
     }
 
     private String ensureProductExists(AdminPage adminPage) {
@@ -38,7 +40,9 @@ public abstract class MainPageBaseTest extends BaseTest {
         }
 
         String name = PROPS.UI_CONFIG.product_name_test() + UUID.randomUUID();
-        adminPage.addGood(name, PROPS.UI_CONFIG.product_price());
+        adminPage.addGood(name, PROPS.UI_CONFIG.product_price())
+                .check()
+                .shouldShowProductInTable(name);
         return name;
     }
 }

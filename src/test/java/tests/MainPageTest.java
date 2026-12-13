@@ -9,15 +9,17 @@ public class MainPageTest extends MainPageBaseTest {
         mainPage.check()
                 .shouldShowAdministrationButton()
                 .shouldShowCatalog()
-                .shouldShowProduct(productName)
                 .shouldShowProductControls(productName)
                 .shouldShowProductQuantity(productName, 1);
     }
 
     @Test
-    void shouldOpenAdminPanelFromStorefront() {
-        mainPage.check().shouldShowAdministrationButton();
-        mainPage.openAdminPage().shouldBeOpen();
+    void shouldOpenAdminPanelFromMainPage() {
+        mainPage.check()
+                .shouldShowAdministrationButton()
+                .page()
+                .openAdminPage()
+                .shouldBeOpen();
     }
 
     @Test
@@ -30,13 +32,15 @@ public class MainPageTest extends MainPageBaseTest {
 
     @Test
     void shouldAddProductToCartUsingButton() {
-        mainPage.increaseQuantity(productName);
-        mainPage.check().shouldShowProductQuantity(productName, 2);
-
-        mainPage.decreaseQuantity(productName);
-        mainPage.check().shouldShowProductQuantity(productName, 1);
-
-        mainPage.addGoodToCart(productName)
+        mainPage.increaseQuantity(productName)
+                .check()
+                .shouldShowProductQuantity(productName, 2)
+                .page()
+                .decreaseQuantity(productName)
+                .check()
+                .shouldShowProductQuantity(productName, 1)
+                .page()
+                .addGoodToCart(productName)
                 .openCart()
                 .check()
                 .shouldShowProductInCart(productName, 1);
