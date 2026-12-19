@@ -1,5 +1,6 @@
 package tests.base;
 
+import io.qameta.allure.Step;
 import config.PROPS;
 import org.junit.jupiter.api.BeforeEach;
 import pages.AdminPage;
@@ -16,6 +17,7 @@ public abstract class MainPageBaseTest extends BaseTest {
     protected String productName;
 
     @BeforeEach
+    @Step("Подготовить главную страницу к тесту")
     void setup() {
         AdminPage adminPage = new LoginPage().openPage().loginAsAdmin().shouldBeOpen();
         productName = ensureProductExists(adminPage);
@@ -26,6 +28,7 @@ public abstract class MainPageBaseTest extends BaseTest {
                 .page();
     }
 
+    @Step("Подготовить товар для проверки каталога")
     private String ensureProductExists(AdminPage adminPage) {
         List<String> productNames = given()
                 .baseUri(PROPS.UI_CONFIG.url())

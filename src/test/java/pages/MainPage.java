@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.DragAndDropOptions;
@@ -37,26 +38,31 @@ public class MainPage {
             $$x("//*[@id='toast-container']/*").as("Уведомления витрины");
 
 
+    @Step("Открыть главную страницу")
     public MainPage openPage() {
         open(BASE_URL);
         return this;
     }
 
+    @Step("Клик по кнопке «Администрирование»")
     public AdminPage openAdminPage() {
         adminButton.hover().click();
         return new AdminPage();
     }
 
+    @Step("Добавить товар «{name}» в корзину")
     public MainPage addGoodToCart(String name) {
         addToCartButton(name).hover().click();
         return this;
     }
 
+    @Step("Клик по кнопке «Корзина»")
     public MainPage openCart() {
         cartButton.hover().click();
         return this;
     }
 
+    @Step("Клик по кнопке «Оформить заказ»")
     public MainPage placeOrder() {
         orderButton.hover().click();
         return this;
@@ -70,22 +76,26 @@ public class MainPage {
         return notifications;
     }
 
+    @Step("Найти количество товара «{name}» в корзине")
     public SelenideElement cartItemQuantity(String name) {
         String productId = productCard(name).shouldBe(visible).getAttribute("data-id");
         return cartModal.$x(".//*[@id='cart-item-" + productId + "']//span")
                 .as("Количество товара «" + name + "» в корзине");
     }
 
+    @Step("Клик по кнопке «+» для товара «{name}»")
     public MainPage increaseQuantity(String name) {
         plusButton(name).hover().click();
         return this;
     }
 
+    @Step("Клик по кнопке «−» для товара «{name}»")
     public MainPage decreaseQuantity(String name) {
         minusButton(name).hover().click();
         return this;
     }
 
+    @Step("Перетащить в корзину товар «{name}» в количестве {quantity}")
     public MainPage dragGoodToCart(String name, int quantity) {
 
         if (quantity < 1) {

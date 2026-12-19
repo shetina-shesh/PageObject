@@ -1,6 +1,8 @@
 package pages;
 
+import io.qameta.allure.Step;
 import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.SetValueOptions;
 import config.PROPS;
 import assertions.LoginPageAssert;
 
@@ -22,31 +24,42 @@ public class LoginPage {
     private final SelenideElement loginError =
             $x("//div[contains(@class, 'alert-danger')]").as("Сообщение об ошибке входа");
 
+    @Step("Открыть страницу входа")
     public LoginPage openPage() {
         open(BASE_URL + "/login");
         return this;
     }
 
+    @Step("Ввести логин")
     public LoginPage enterUsername(String username) {
         usernameInput.setValue(username);
         return this;
     }
 
+    @Step("Ввести пароль")
     public LoginPage enterPassword(String password) {
-        passwordInput.setValue(password);
+        passwordInput.setValue(SetValueOptions.withText(password).sensitive());
         return this;
     }
 
+    @Step("Клик по кнопке «Войти»")
     public LoginPage clickLoginButton() {
         loginButton.hover().click();
         return this;
     }
 
+    @Step("Войти в админку")
     public AdminPage loginAsAdmin() {
         enterUsername(PROPS.UI_CONFIG.login())
-                .enterPassword(PROPS.UI_CONFIG.password())
+                .enterAdminPassword()
                 .clickLoginButton();
         return new AdminPage();
+    }
+
+    @Step("Ввести пароль администратора")
+    private LoginPage enterAdminPassword() {
+        passwordInput.setValue(SetValueOptions.withText(PROPS.UI_CONFIG.password()).sensitive());
+        return this;
     }
 
     public LoginPageAssert check() {

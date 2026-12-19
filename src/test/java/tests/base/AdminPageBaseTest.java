@@ -1,5 +1,6 @@
 package tests.base;
 
+import io.qameta.allure.Step;
 import config.PROPS;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,6 +16,7 @@ public abstract class AdminPageBaseTest extends BaseTest {
     private final List<Integer> testProductIds = new ArrayList<>();
 
     @BeforeEach
+    @Step("Авторизоваться перед тестом")
     void signIn() {
         adminPage = new LoginPage().openPage().loginAsAdmin().shouldBeOpen();
     }
@@ -23,6 +25,7 @@ public abstract class AdminPageBaseTest extends BaseTest {
         return PROPS.UI_CONFIG.product_name_test() + UUID.randomUUID();
     }
 
+    @Step("Подготовить тестовый товар с ценой {price} ₽")
     protected String createProduct(String price) {
         String name = newProductName();
         adminPage.addGood(name, price);
@@ -31,6 +34,7 @@ public abstract class AdminPageBaseTest extends BaseTest {
     }
 
     @AfterEach
+    @Step("Удалить товары, созданные тестом")
     void deleteTestProducts() {
         if (testProductIds.isEmpty()) {
             return;

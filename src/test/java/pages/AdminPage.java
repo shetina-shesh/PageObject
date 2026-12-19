@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import assertions.AdminPageAssert;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
@@ -29,17 +30,20 @@ public class AdminPage {
     private final SelenideElement returnToMainPageLink =
             $x("//a[@href='/']").as("Ссылка «Вернуться на сайт»");
 
+    @Step("Открыть страницу админки")
     public AdminPage openPage() {
         open(ADMIN_URL);
         return this;
     }
 
+    @Step("Проверить, что админка открыта")
     public AdminPage shouldBeOpen() {
         webdriver().shouldHave(url(ADMIN_URL));
         nameInput.shouldBe(visible);
         return this;
     }
 
+    @Step("Создать товар «{name}» с ценой {price} ₽")
     public AdminPage addGood(String name, String price) {
         nameInput.setValue(name);
         priceInput.setValue(price);
@@ -47,6 +51,7 @@ public class AdminPage {
         return this;
     }
 
+    @Step("Изменить товар №{productId}: название «{newName}», цена {newPrice} ₽")
     public AdminPage editGood(int productId, String newName, String newPrice) {
         productNameInput(productId).setValue(newName);
         productPriceInput(productId).setValue(newPrice);
@@ -54,11 +59,13 @@ public class AdminPage {
         return this;
     }
 
+    @Step("Клик по ссылке «Вернуться на сайт»")
     public MainPage returnToMainPage() {
         returnToMainPageLink.hover().click();
         return new MainPage();
     }
 
+    @Step("Удалить товар №{productId} и подтвердить удаление")
     public void deleteGood(int productId) {
         SelenideElement deleteButton = deleteButton(productId);
         deleteButton.hover().click();
@@ -93,6 +100,7 @@ public class AdminPage {
                 .as("Поле названия товара «" + name + "»");
     }
 
+    @Step("Узнать ID товара «{name}»")
     public int productId(String name) {
         String inputId = productNameInput(name).shouldBe(visible).getAttribute("id");
         return Integer.parseInt(inputId.substring("nm-".length()));

@@ -1,10 +1,13 @@
 package tests;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import tests.base.MainPageBaseTest;
 
+@DisplayName("Главная страница")
 public class MainPageTest extends MainPageBaseTest {
     @Test
+    @DisplayName("На главной странице видны каталог и кнопки управления")
     void shouldDisplayMainPageElements() {
         mainPage.check()
                 .shouldShowAdministrationButton()
@@ -14,6 +17,7 @@ public class MainPageTest extends MainPageBaseTest {
     }
 
     @Test
+    @DisplayName("С главной страницы открывается админка")
     void shouldOpenAdminPanelFromMainPage() {
         mainPage.check()
                 .shouldShowAdministrationButton()
@@ -23,6 +27,7 @@ public class MainPageTest extends MainPageBaseTest {
     }
 
     @Test
+    @DisplayName("Перетаскивание добавляет в корзину три единицы товара")
     void shouldDragGoodToCartWithQuantity() {
         mainPage.dragGoodToCart(productName, 3)
                 .openCart()
@@ -31,6 +36,7 @@ public class MainPageTest extends MainPageBaseTest {
     }
 
     @Test
+    @DisplayName("Кнопки меняют количество и добавляют товар в корзину")
     void shouldAddProductToCartUsingButton() {
         mainPage.increaseQuantity(productName)
                 .check()

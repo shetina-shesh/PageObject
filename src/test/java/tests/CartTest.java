@@ -1,12 +1,15 @@
 package tests;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import tests.base.AdminPageBaseTest;
 
 import java.math.BigDecimal;
 
+@DisplayName("Корзина и оформление заказа")
 public class CartTest extends AdminPageBaseTest {
     @Test
+    @DisplayName("Заказ на три единицы товара в пределах лимита принят")
     void shouldPlaceOrderForThreeUnitsWithinLimit() {
         String name = createProduct("89.50");
         adminPage.returnToMainPage()
@@ -22,6 +25,7 @@ public class CartTest extends AdminPageBaseTest {
     }
 
     @Test
+    @DisplayName("Корзина правильно считает сумму разных товаров")
     void shouldCalculateTotalForDifferentProducts() {
         String firstProduct = createProduct("50.25");
         String secondProduct = createProduct("70.50");

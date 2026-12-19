@@ -1,13 +1,17 @@
 package tests.base;
 
 import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.logevents.SelenideLogger;
 import config.PROPS;
+import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public abstract class BaseTest {
+    private static final String ALLURE_LISTENER = "AllureSelenide";
+
     @BeforeEach
     void configureBrowser() {
         System.out.println("URL из конфига: " + PROPS.UI_CONFIG.url());
@@ -21,10 +25,18 @@ public abstract class BaseTest {
 
         Configuration.browser = "chrome";
         Configuration.timeout = PROPS.UI_CONFIG.timeout();
+        SelenideLogger.addListener(ALLURE_LISTENER, new AllureSelenide()
+                .screenshots(true)
+                .savePageSource(true)
+                .includeSelenideSteps(true));
     }
 
     @AfterEach
     void closeBrowser() {
-        closeWebDriver();
+        try {
+            closeWebDriver();
+        } finally {
+            SelenideLogger.removeListener(ALLURE_LISTENER);
+        }
     }
 }
